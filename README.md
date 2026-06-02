@@ -1,144 +1,306 @@
-# 🛡️ User Auth System (PHP)
+<div align="center">
 
-A secure, modular **User Authentication System** built in PHP. Ideal for learning, extending, or integrating basic auth flows into your applications.
+# 🛡️ User Auth System — PHP
 
----
+**A clean, secure, framework-free authentication system built in pure PHP.**
 
-## 📋 Table of Contents
+[![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![CSS](https://img.shields.io/badge/CSS-Custom%20Styles-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/MisaghMomeniB/user-auth-system-php?style=for-the-badge&color=yellow)](https://github.com/MisaghMomeniB/user-auth-system-php/stargazers)
 
-1. [Overview](#overview)
-2. [Features](#features)
-3. [Tech Stack](#tech-stack)
-4. [Architecture & Folder Structure](#architecture--folder-structure)
-5. [Installation & Setup](#installation--setup)
-6. [Usage](#usage)
-7. [Security Notes](#security-notes)
-8. [Contributing](#contributing)
-9. [License](#license)
+> *"Security isn't a feature — it's a foundation. Build it right from day one."*
+
+</div>
 
 ---
 
-## 💡 Overview
+## 🧭 Table of Contents
 
-This project demonstrates a clean **PHP‑based authentication flow** with session management. Great for anyone learning PHP OOP or building foundational auth features before adopting full-stack frameworks. It's a work‑in‑progress that’s evolving with deeper OOP practices, PSR‑compliance, and enhanced security practices.
-
----
-
-## ✅ Features
-
-* User **Registration**, **Login**, and **Logout**
-* Persistent **session management** (via `$_SESSION`)
-* **Password hashing** using PHP’s `password_hash()` and `password_verify()`
-* **Input validation** & graceful error / field validation handling
-* Structured for **OOP refactoring**, extensibility & reuse
-
----
-
-## 🧠 Tech Stack
-
-* **PHP** (native, no framework)
-* **MySQL** (or compatible RDBMS via PDO)
-* Composer-ready structure (autoload ready)
-* Optional front-end enhancements (e.g., Bootstrap, client-side validation)
+- [About](#-about)
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Auth Flow](#-auth-flow)
+- [Getting Started](#-getting-started)
+- [Database Setup](#-database-setup)
+- [Usage](#-usage)
+- [Security](#-security)
+- [Roadmap](#️-roadmap)
+- [Contributing](#-contributing)
+- [Author](#-author)
 
 ---
 
-## 🗂️ Architecture & Folder Structure
+## 📖 About
+
+**User Auth System (PHP)** is a clean, modular authentication system built from scratch in native PHP — no Laravel, no Symfony, no magic. It covers the entire authentication lifecycle: **register**, **login**, **session management**, and **logout**, with security best practices baked in from the ground up.
+
+Perfect for developers who want to:
+- 🎓 **Learn** how PHP auth actually works under the hood
+- 🏗️ **Use it as a base** for larger PHP applications
+- 🔐 **Understand** password hashing, sessions, and PDO in practice
+
+---
+
+## ✨ Features
+
+| Feature | Details |
+|---|---|
+| 📝 **Registration** | Create a new account with username, email & password |
+| 🔑 **Login** | Authenticate with email/username + password |
+| 🚪 **Logout** | Cleanly destroy session and redirect to login |
+| 🔒 **Password Hashing** | `password_hash()` with `PASSWORD_BCRYPT` — never plain-text |
+| ✅ **Password Verify** | `password_verify()` for secure comparison |
+| 🎫 **Session Management** | PHP `$_SESSION` with session ID regeneration on login |
+| 🛡️ **SQL Injection Safe** | PDO prepared statements throughout |
+| 🧹 **Input Sanitization** | Server-side validation on all form inputs |
+| 💅 **Custom CSS UI** | Clean, hand-crafted stylesheet — no framework dependency |
+| 🔐 **Protected Pages** | Session guard pattern to restrict access to auth-only pages |
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Backend** | PHP 7.4+ (native, OOP) |
+| **Database** | MySQL / MariaDB via PDO |
+| **Frontend** | HTML5 + Custom CSS (20.7% of the codebase) |
+| **Session** | PHP `$_SESSION` (server-side) |
+| **Password** | PHP `password_hash()` / `password_verify()` |
+| **Server** | Apache / Nginx / PHP built-in server |
+
+---
+
+## 📁 Project Structure
 
 ```
-/ (root)
-├── src/                 # Core PHP classes (e.g. User, Auth, DB)
-├── public/              # Entry points: index.php, login.php, register.php, logout.php
-├── config/              # database.php, config.php for environment vars
-├── templates/           # Shared header/footer or email templates
-├── assets/              # JS / CSS / images
-├── vendor/              # Composer dependencies (optional)
+user-auth-system-php/
+│
+├── 📂 public/              # Web-accessible entry points
+│   ├── index.php           # 🏠 Home / landing page (protected)
+│   ├── login.php           # 🔑 Login form & handler
+│   ├── register.php        # 📝 Registration form & handler
+│   ├── dashboard.php       # 📊 Protected dashboard (session-guarded)
+│   └── logout.php          # 🚪 Session destroy & redirect
+│
+├── 📂 includes/            # Core reusable PHP logic
+│   ├── db.php              # 🗄️ PDO database connection
+│   ├── auth.php            # 🛡️ Session guard / requireLogin()
+│   └── functions.php       # 🔧 Helper utilities (validate, sanitize)
+│
+├── 📂 css/                 # Custom stylesheets
+│   └── style.css           # 🎨 Auth UI styles (login, register forms)
+│
+├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
-* Classes live under `src/`, following PSR‑4 standards.
-* Public MVC-like controllers (`public/*.php`) handle form data, instantiate Auth logic, and render templates.
-* `config/` centralizes DB and session settings.
+---
+
+## 🔄 Auth Flow
+
+```
+ ┌─────────────────────────────────────────────────────┐
+ │                   User visits site                   │
+ └──────────────────────────┬──────────────────────────┘
+                             │
+              ┌──────────────▼──────────────┐
+              │    Session already active?   │
+              └──────┬───────────────┬───────┘
+                    YES              NO
+                     │               │
+                     ▼               ▼
+             ┌────────────┐   ┌────────────────┐
+             │ Dashboard  │   │  Login / Reg.  │
+             └─────┬──────┘   └───────┬────────┘
+                   │                  │
+                   │         ┌────────▼────────┐
+                   │         │ Validate Input  │
+                   │         └────────┬────────┘
+                   │                  │
+                   │         ┌────────▼────────────────┐
+                   │         │ PDO Query (prepared stm) │
+                   │         └────────┬────────────────┘
+                   │                  │
+                   │         ┌────────▼────────────────┐
+                   │         │ password_verify() check │
+                   │         └────────┬────────────────┘
+                   │                  │
+                   │         ┌────────▼───────────────────┐
+                   │         │ session_regenerate_id(true) │
+                   │         │  + $_SESSION['user'] = ...  │
+                   │         └────────┬───────────────────┘
+                   │                  │
+                   └──────────────────▼
+                           Dashboard ✅
+                                │
+                         [Logout clicked]
+                                │
+                   session_unset() + session_destroy()
+                                │
+                          Login page 🔄
+```
 
 ---
 
-## ⚙️ Installation & Setup
+## 🚀 Getting Started
 
-### Requirements
+### Prerequisites
 
-* PHP 7.4+ with PDO (MySQL or MariaDB)
-* MySQL 5.7+
-* Composer (optional, if using autoloading)
+- ✅ **PHP 7.4+** with PDO & PDO_MySQL extensions enabled
+- ✅ **MySQL 5.7+** or MariaDB
+- ✅ **Apache** (with `mod_rewrite`) or **Nginx**
+- ✅ **XAMPP / WAMP / LAMP** or any local PHP stack
 
-### Steps
+### Installation
 
-1. **Clone the repo**
+```bash
+# 1. Clone the repository
+git clone https://github.com/MisaghMomeniB/user-auth-system-php.git
 
-   ```bash
-   git clone https://github.com/MisaghMomeniB/User-Auth-System-PHP.git
-   ```
-2. **Import DB schema** (`schema.sql`) into your database.
-3. **Configure DB connection** (`config/config.php`):
+# 2. Navigate into the project
+cd user-auth-system-php
 
-   ```php
-   define('DB_HOST', 'localhost');
-   define('DB_NAME', 'your_db');
-   define('DB_USER', 'db_user');
-   define('DB_PASS', 'secret');
-   ```
-4. **(Optional)** Install dependencies & autoload:
+# 3. Run with the PHP built-in server (quickest way)
+php -S localhost:8000 -t public/
 
-   ```bash
-   composer install
-   ```
-5. **Serve the project**:
+# OR place in your web server root
+# e.g. XAMPP: C:/xampp/htdocs/user-auth-system-php/
+```
 
-   * For built-in PHP server:
-
-     ```bash
-     php -S localhost:8000 -t public/
-     ```
-   * Or configure with Apache/Nginx.
+Then open: **http://localhost:8000**
 
 ---
 
-## 🚀 Usage
+## 🗄 Database Setup
 
-* **Register**: Open `/register.php`, fill the form to create an account
-* **Login**: Via `/login.php`, then access protected areas
-* **Logout**: Via `/logout.php`, cleans session & redirects
-* **Session Check**: Ensure protection using middleware pattern in your secured pages
+```sql
+-- 1. Create the database
+CREATE DATABASE user_auth_db;
+USE user_auth_db;
+
+-- 2. Create the users table
+CREATE TABLE users (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    username      VARCHAR(50)  NOT NULL UNIQUE,
+    email         VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+Then configure your connection in `includes/db.php`:
+
+```php
+$host   = 'localhost';
+$dbname = 'user_auth_db';
+$user   = 'your_db_user';
+$pass   = 'your_db_password';
+
+$pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $pass);
+$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+```
 
 ---
 
-## 🔒 Security Notes
+## 💻 Usage
 
-* Uses `password_hash()` / `password_verify()` for password safety
-* Uses **prepared statements** via PDO to prevent SQL injection
-* Session‑based authentication with regeneration of session IDs after login
-* Next steps: CSRF tokens, login throttling, email verification, 2FA — upcoming in this repo!
+### 📝 Register a New Account
+Visit `/register.php` → fill in username, email, and password → submit.
+
+The password is immediately hashed with `password_hash()` before being stored — raw passwords never touch the database.
+
+### 🔑 Login
+Visit `/login.php` → enter your credentials → on success, session is started and you're redirected to the dashboard.
+
+### 📊 Dashboard (Protected)
+`/dashboard.php` is protected by a session guard. Any unauthenticated visitor is automatically redirected back to `/login.php`.
+
+```php
+// Session guard pattern used on protected pages
+require_once '../includes/auth.php';
+requireLogin(); // Redirects to login.php if not authenticated
+```
+
+### 🚪 Logout
+Click the **Logout** button — this calls `/logout.php`, which destroys all session data and redirects to the login page.
+
+---
+
+## 🔐 Security
+
+This project implements multiple layers of security:
+
+| Threat | Protection Used |
+|---|---|
+| **SQL Injection** | PDO prepared statements — zero raw SQL string building |
+| **Password Exposure** | `password_hash(PASSWORD_BCRYPT)` — one-way hashing |
+| **Password Comparison** | `password_verify()` — timing-safe comparison |
+| **Session Hijacking** | `session_regenerate_id(true)` on every successful login |
+| **XSS** | `htmlspecialchars()` on all output variables |
+| **Unauthorized Access** | Session guard (`requireLogin()`) on all protected pages |
+
+> ⚠️ **For production use**, also consider: HTTPS enforcement, CSRF token protection, login rate limiting, account lockout after failed attempts, and secure cookie flags (`HttpOnly`, `Secure`, `SameSite`).
+
+---
+
+## 🛣️ Roadmap
+
+- [x] User registration with hashed password
+- [x] Secure login & session management
+- [x] Session guard for protected pages
+- [x] Logout with full session destruction
+- [x] PDO prepared statements
+- [x] Custom CSS UI
+- [ ] 🔁 Password reset via email link
+- [ ] 📧 Email verification on registration
+- [ ] 🚫 Login throttling / account lockout
+- [ ] 🔑 "Remember Me" persistent login (secure cookie)
+- [ ] 🛡️ CSRF token protection
+- [ ] 👤 User profile page & avatar upload
+- [ ] 🔐 Two-Factor Authentication (2FA)
+- [ ] 🐳 Docker + docker-compose support
+- [ ] 🧪 Unit tests for Auth & DB layers
 
 ---
 
 ## 🤝 Contributing
 
-Contributions welcome!
+Contributions are always welcome — especially security improvements!
 
-1. Fork the repo
-2. Create a feature branch (`feature/…`)
-3. Commit your changes with clear messages
-4. Open a **Pull Request** and describe your changes
+1. **Fork** the repository
+2. **Create** your branch: `git checkout -b feature/your-feature`
+3. **Commit** with clear messages: `git commit -m "Add: feature description"`
+4. **Push**: `git push origin feature/your-feature`
+5. **Open** a Pull Request with a clear description of what you changed and why
 
----
-
-## 📝 License
-
-This project is licensed under the **MIT License**. Feel free to use, modify, and distribute it.
+Please keep security in mind with every change — this is an auth system after all. 🔐
 
 ---
 
-**Let me know if you'd like**:
+## 📄 License
 
-* Example `.env` / config templates
-* Basic CSRF / 2FA implementation
-* Commented code blocks or diagrams
+Distributed under the **MIT License** — free to use, learn from, and build upon.
+See [`LICENSE`](LICENSE) for full details.
+
+---
+
+<div align="center">
+
+## 👨‍💻 Author
+
+**Misagh Momeni Bashusqeh**
+*Software Developer*
+
+[![GitHub](https://img.shields.io/badge/GitHub-MisaghMomeniB-181717?style=for-the-badge&logo=github)](https://github.com/MisaghMomeniB)
+
+---
+
+*Built with 🐘 PHP and a deep respect for user security.*
+*If this helped you learn or ship faster, leave a ⭐ — it means the world!*
+
+</div>
